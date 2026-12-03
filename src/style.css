@@ -1,0 +1,374 @@
+:root {
+  color-scheme: dark;
+  --ink: #07140c;
+  --bg: #07140c;
+  --phosphor: #9cf56e;
+  --phosphor-dim: #1e6a38;
+  --phosphor-faint: rgba(156, 245, 110, 0.16);
+  --phosphor-soft: #d9ffc4;
+  --line: 22px;
+  --font: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+}
+
+body {
+  min-height: 100%;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--phosphor);
+}
+
+#desk {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at center, #141414 0%, #050505 55%, #000 100%);
+  padding: 28px 18px;
+}
+
+#bezel {
+  position: relative;
+  width: min(1180px, 100%);
+  height: min(760px, calc(100vh - 56px));
+  min-height: 520px;
+  background: linear-gradient(180deg, #2a2a2a 0%, #141414 18%, #0c0c0c 100%);
+  border-radius: 22px;
+  padding: 46px 22px 28px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -12px 24px rgba(0, 0, 0, 0.45),
+    0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6a6a6a, #1a1a1a 60%);
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+.screw:nth-child(1) { top: 14px; left: 16px; }
+.screw:nth-child(2) { top: 14px; right: 16px; }
+.screw:nth-child(3) { bottom: 12px; left: 16px; }
+.screw:nth-child(4) { bottom: 12px; right: 16px; }
+
+#plate {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: #8d8d8d;
+}
+
+#plate span {
+  letter-spacing: 0.14em;
+  color: #6f6f6f;
+}
+
+#lamp {
+  position: absolute;
+  right: 28px;
+  bottom: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9cf56e;
+  box-shadow: 0 0 8px #9cf56e;
+}
+
+#screen {
+  position: relative;
+  height: 100%;
+  background: var(--bg);
+  overflow: hidden;
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px #000,
+    inset 0 0 80px rgba(0, 0, 0, 0.45);
+  cursor: text;
+}
+
+#screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+#screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+#screen.dropping {
+  box-shadow:
+    inset 0 0 0 2px var(--phosphor),
+    inset 0 0 80px rgba(0, 0, 0, 0.45);
+}
+
+#workspace,
+#overlay,
+#boot {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+#panel {
+  padding: 8px 10px 4px;
+  text-shadow: 0 0 8px rgba(156, 245, 110, 0.28);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--line);
+  line-height: var(--line);
+  white-space: nowrap;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.addr {
+  color: var(--phosphor-soft);
+}
+
+.file {
+  color: var(--phosphor-dim);
+  letter-spacing: 0.04em;
+}
+
+#panel input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--phosphor-soft);
+  font: inherit;
+  line-height: var(--line);
+  padding: 0;
+  text-shadow: 0 0 8px rgba(156, 245, 110, 0.28);
+}
+
+.badge {
+  background: var(--phosphor);
+  color: var(--ink);
+  padding: 0 0.55em;
+  line-height: 1.15;
+  text-shadow: none;
+  font-weight: 500;
+}
+
+.hint {
+  color: var(--phosphor-dim);
+}
+
+.hint b {
+  color: var(--phosphor);
+  font-weight: 400;
+}
+
+#aa {
+  background: transparent;
+  color: var(--phosphor);
+  border: 0;
+  font: inherit;
+  padding: 0 0.4em;
+  cursor: pointer;
+  text-shadow: 0 0 8px rgba(156, 245, 110, 0.45);
+}
+
+#aa.on {
+  background: var(--phosphor);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+#whisper {
+  color: var(--phosphor);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  text-shadow: 0 0 8px rgba(156, 245, 110, 0.28);
+}
+
+#whisper .where {
+  color: var(--phosphor-soft);
+  margin-right: 0.8em;
+}
+
+#whisper.pulse {
+  animation: pulse 0.45s steps(2, end);
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+#grid {
+  padding: 0 8px 8px;
+  text-shadow: 0 0 6px rgba(156, 245, 110, 0.22);
+}
+
+.row {
+  display: flex;
+  height: var(--line);
+}
+
+.row.head {
+  color: var(--phosphor-dim);
+}
+
+.gutter,
+.colhead,
+.cell {
+  height: var(--line);
+  line-height: var(--line);
+  overflow: hidden;
+  white-space: nowrap;
+  flex: none;
+}
+
+.gutter,
+.colhead {
+  color: var(--phosphor-dim);
+  text-align: center;
+}
+
+.gutter {
+  width: 5ch;
+  text-align: right;
+  padding-right: 1ch;
+}
+
+.cell {
+  padding: 0 0.45ch;
+  border-right: 1px solid var(--phosphor-faint);
+  border-bottom: 1px solid var(--phosphor-faint);
+}
+
+.cell.right {
+  text-align: right;
+}
+
+.cell.cursor {
+  background: var(--phosphor);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.cell.range {
+  background: rgba(156, 245, 110, 0.16);
+}
+
+.cell.err {
+  color: var(--phosphor-soft);
+}
+
+#overlay,
+#boot {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--bg);
+  padding: 28px 32px;
+  overflow: auto;
+  text-shadow: 0 0 8px rgba(156, 245, 110, 0.28);
+}
+
+#overlay[hidden],
+#boot[hidden] {
+  display: none;
+}
+
+#overlay pre,
+#boot pre {
+  margin: 0;
+  font: inherit;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.menu {
+  display: flex;
+  gap: 1.1em;
+  flex-wrap: wrap;
+}
+
+.menu button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu button.hot {
+  background: var(--phosphor);
+  color: var(--ink);
+  text-shadow: none;
+  padding: 0 0.3em;
+}
+
+.menu .k {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  #desk { padding: 0; }
+  body { font-size: 13px; }
+  #bezel {
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    border-radius: 0;
+    padding: 40px 10px 22px;
+  }
+  :root { --line: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #whisper.pulse { animation: none; }
+}

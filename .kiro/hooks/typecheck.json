@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Typecheck TypeScript",
+      "description": "Run the project typecheck after a TypeScript file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npx tsc --noEmit"
+      },
+      "timeout": 120
+    }
+  ]
+}

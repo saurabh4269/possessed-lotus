@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protect LICENSE and .kiro",
+      "description": "Refuse a tool call that would delete LICENSE or the .kiro directory.",
+      "trigger": "PreToolUse",
+      "matcher": "write|delete|shell",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/protect-license.mjs"
+      },
+      "timeout": 15
+    }
+  ]
+}

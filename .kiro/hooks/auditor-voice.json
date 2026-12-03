@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auditor voice",
+      "description": "After the auditor changes, check that every note cites a figure from the sheet.",
+      "trigger": "PostFileSave",
+      "matcher": "auditor\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "You edited src/auditor.ts. Check the sentences. Each one must cite a label or amount taken from the sheet. Do not add supernatural wording. Do not overwrite cells owned by the user. If a sentence would fit a different budget unchanged, tie it to this sheet's figures."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test the engine",
+      "description": "Run the formula and auditor tests when an agent turn finishes.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "timeout": 120
+    }
+  ]
+}
